@@ -1,0 +1,234 @@
+/* Import Google Fonts for stylish headings and body text */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Josefin+Sans:wght@400;700&display=swap');
+/* Font Awesome for icons */
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css');
+
+/* Background with telecom hero image and gradient overlay */
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg, rgba(102,126,234,0.80) 0%, rgba(118,75,162,0.70) 100%
+  ), url('backgrounds/telecom-portal-bg.jpg') center/cover no-repeat;
+  /* Use royalty-free telecom vector for background */
+  padding: 2rem;
+  animation: fadebg 2s ease;
+}
+@keyframes fadebg {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+
+.auth-card {
+  background: rgba(255,255,255,0.97);
+  border-radius: 30px;
+  padding: 3rem;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 30px 60px rgba(102,126,234,0.12), 0 10px 30px rgba(118,75,162,0.04);
+  backdrop-filter: blur(3px);
+  position: relative;
+  animation: cardentrance 0.8s cubic-bezier(0.4,0,0.2,1) 0s;
+}
+@keyframes cardentrance {
+  0% { transform: translateY(60px); opacity: 0;}
+  100% { transform: translateY(0); opacity: 1;}
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.auth-title {
+  font-size: 2.2rem;
+  color: #321885;
+  font-family: 'Josefin Sans', 'Inter', Arial, sans-serif;
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.auth-subtitle {
+  color: #765aaa;
+  font-size: 1.15rem;
+  font-family: 'Inter', Arial, sans-serif;
+  font-weight: 400;
+}
+
+.user-type-toggle {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2.1rem;
+  background: #f0f7ff;
+  padding: 0.5rem;
+  border-radius: 50px;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 50px;
+  background: transparent;
+  color: #765aaa;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.toggle-btn.active {
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.13);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  position: relative;
+}
+
+.form-group label {
+  color: #503c7d;
+  font-weight: 600;
+  font-size: 0.95rem;
+  font-family: 'Inter', Arial, sans-serif;
+  margin-bottom: 0.2rem;
+}
+
+.form-group input {
+  padding: 1rem 1.4rem 1rem 2.7rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-family: 'Inter', Arial, sans-serif;
+  transition: all 0.3s ease;
+  background: #f8f9fc;
+  box-shadow: 0 2px 6px rgba(118,75,162,0.03);
+}
+
+/* ICON support inside inputs using font awesome */
+.form-group .icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.3rem;
+  color: #8152be;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* On focus, highlight the input */
+.form-group input:focus {
+  outline: none;
+  border-color: #764ba2;
+  box-shadow: 0 0 0 3px rgba(118,75,162,0.08);
+}
+
+.auth-submit-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 1.05rem;
+  border-radius: 13px;
+  font-size: 1.14rem;
+  font-weight: 700;
+  font-family: 'Josefin Sans', Arial, sans-serif;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  margin-top: 1.1rem;
+  box-shadow: 0 4px 18px rgba(102,126,234,0.17);
+  letter-spacing: 0.5px;
+}
+.auth-submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 12px 26px rgba(102, 126, 234, 0.21);
+}
+
+.auth-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-message {
+  background: #fbeafb;
+  color: #c33;
+  padding: 1rem;
+  border-radius: 13px;
+  font-size: 1.02rem;
+  font-family: 'Inter', Arial, sans-serif;
+  font-weight: 500;
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 2rem;
+  color: #8e7cba;
+  font-size: 1rem;
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+.auth-link {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+  transition: color 0.2s;
+}
+.auth-link:hover {
+  color: #764ba2;
+  text-decoration: underline;
+}
+
+.auth-back {
+  text-align: center;
+  margin-top: 1.7rem;
+}
+
+.back-link {
+  color: #6f61c0;
+  text-decoration: none;
+  font-size: 1.06rem;
+  font-family: 'Josefin Sans', Arial, sans-serif;
+  transition: color 0.2s;
+}
+.back-link:hover {
+  color: #764ba2;
+  text-decoration: underline;
+}
+
+/* Add a telecom-themed logo or vector icon top right of the card (optional) */
+.auth-card::before {
+  content: '';
+  background: url('icons/telecom-logo.svg') no-repeat center/50px;
+  position: absolute;
+  top: 2.2rem; right: 2.3rem;
+  width: 50px; height: 50px;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+/* Responsive: shrink card and spacing for mobile devices */
+@media (max-width: 650px) {
+  .auth-card {
+    padding: 1.35rem;
+    border-radius: 19px;
+    max-width: 97vw;
+  }
+  .auth-title {
+    font-size: 1.42rem;
+  }
+  .auth-subtitle {
+    font-size: 0.97rem;
+  }
+}

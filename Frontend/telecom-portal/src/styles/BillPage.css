@@ -1,0 +1,122 @@
+/* 🌅 Overall page style */
+.bill-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e0f7fa, #fce4ec);
+  font-family: "Poppins", sans-serif;
+  padding: 3rem;
+  color: #222;
+}
+
+/* 🧾 Bill card container */
+.bill-details {
+  background: white;
+  border-radius: 30px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  padding: 3rem 4rem;
+  width: 100%;
+  max-width: 600px;
+  margin-top: 2rem;
+  animation: slideIn 0.6s ease-in-out;
+  transform: scale(1.02);
+}
+
+/* ✨ Title */
+.bill-page h2 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #00796b;
+  margin-bottom: 2rem;
+  letter-spacing: 0.6px;
+  text-shadow: 0 2px 4px rgba(0, 121, 107, 0.2);
+}
+
+/* 🧩 Bill details text */
+.bill-details p {
+  font-size: 1.3rem;
+  margin: 0.8rem 0;
+  color: #333;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed #eee;
+  padding-bottom: 8px;
+  line-height: 1.6;
+}
+
+.bill-details strong {
+  color: #00796b;
+  font-weight: 600;
+}
+
+/* 💳 Pay Now button */
+.pay-now-btn {
+  margin-top: 3rem;
+  padding: 1.2rem 3rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #26a69a, #009688);
+  color: white;
+  border: none;
+  border-radius: 60px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(0, 150, 136, 0.3);
+  width: 400px;
+}
+
+.pay-now-btn:hover {
+  background: linear-gradient(135deg, #009688, #00796b);
+  transform: scale(1.08);
+  box-shadow: 0 10px 25px rgba(0, 121, 107, 0.45);
+}
+
+/* ⏳ Loader style */
+.bill-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  font-size: 1.6rem;
+  color: #3b4bd8;
+  font-weight: 600;
+}
+
+.spin {
+  margin-right: 15px;
+  animation: spin 1s linear infinite;
+  font-size: 2rem;
+}
+
+/* ⚠️ Error message */
+.bill-error {
+  background: #ffebee;
+  color: #c62828;
+  padding: 1.5rem 3rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(198, 40, 40, 0.2);
+  margin: 3rem auto;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+
+/* 🌈 Animations */
+@keyframes slideIn {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

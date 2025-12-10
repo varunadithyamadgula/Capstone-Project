@@ -1,0 +1,413 @@
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  font-family: "Inter", sans-serif;
+}
+
+.dc-dashboard {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: linear-gradient(180deg, #f3f6fb, #e8ecf4);
+  color: #1e293b;
+}
+
+/* ==================== NAVBAR ==================== */
+.dc-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #1e3a8a;
+  color: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.dc-navbar-left {
+  display: flex;
+  align-items: center;
+}
+
+.dc-navbar-left h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-left: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.dc-menu-btn {
+  background: #111827;
+  color: white;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.dc-menu-btn:hover {
+  background: #374151;
+}
+
+.dc-navbar-right {
+  display: flex;
+  align-items: center;
+}
+
+.dc-profile-btn {
+  display: flex;
+  align-items: center;
+  background: white;
+  color: #1e3a8a;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 50px;
+  border: none;
+  margin-right: 12px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.dc-profile-btn svg {
+  margin-right: 6px;
+}
+
+.dc-logout-btn {
+  background: linear-gradient(90deg, #ef4444, #b91c1c);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 0.95rem;
+}
+
+.dc-logout-btn:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #dc2626, #7f1d1d);
+}
+
+/* ==================== MAIN SECTION ==================== */
+.dc-main {
+  display: flex;
+  flex: 1;
+  height: 100%;
+}
+
+/* ==================== SIDEBAR ==================== */
+.dc-sidebar {
+  width: 240px;
+  background: #1e40af;
+  color: white;
+  padding: 1rem 0;
+  transition: width 0.3s ease;
+}
+
+.dc-sidebar.closed {
+  width: 0;
+  overflow: hidden;
+}
+
+.dc-sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dc-menu-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 14px 24px;
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  font-weight: 500;
+}
+
+.dc-menu-item:hover,
+.dc-menu-item.active {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateX(5px);
+}
+
+.dc-menu-item span {
+  margin-left: 10px;
+}
+
+/* ==================== CONTENT AREA ==================== */
+.dc-content {
+  flex: 1;
+  padding: 2rem 3rem;
+  overflow-y: auto;
+  font-size: 1.1rem; 
+  line-height: 1.7; 
+  color: #1e293b;    
+}
+
+.dc-content h2 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+}
+
+.dc-content h3 {
+  font-size: 1.4rem;
+  margin-top: 1.5rem;
+}
+
+.full-screen {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.dc-panel {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.dc-panel h2 {
+  font-size: 1.6rem;
+  color: #1e3a8a;
+}
+
+.dc-panel p {
+  font-size: 1.05rem;
+}
+
+.lead {
+  font-size: 1.1rem;
+  color: #475569;
+  margin-top: 0.5rem;
+}
+
+/* ==================== CARD GRID ==================== */
+.dc-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.2rem;
+  align-items: start;
+}
+
+
+.dc-card {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+  position: relative;
+}
+
+.dc-card:hover {
+  transform: translateY(-4px);
+}
+
+/* ==================== BUTTONS ==================== */
+.dc-primary-btn {
+  background: linear-gradient(90deg, #2563eb, #4f46e5);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.dc-primary-btn:hover {
+  transform: scale(1.05);
+}
+
+/* 🔹 UNSUBSCRIBE BUTTON */
+.dc-unsubscribe-btn {
+  background: linear-gradient(90deg, #dc2626, #991b1b);
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.2s;
+  width: 100%;
+}
+
+.dc-unsubscribe-btn:hover {
+  background: linear-gradient(90deg, #b91c1c, #7f1d1d);
+  transform: scale(1.05);
+}
+
+/* ==================== ALERTS ==================== */
+.dc-alert {
+  padding: 0.9rem 1.1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.dc-alert.success { background: #bbf7d0; color: #166534; }
+.dc-alert.error { background: #fecaca; color: #991b1b; }
+
+/* ==================== MODAL (Confirm Delete Popup) ==================== */
+.dc-modal-overlay {
+  position: fixed;             /* Always stay above everything */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.55); /* subtle dark blur overlay */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;               /* ensure it's above navbar and sidebar */
+  backdrop-filter: blur(3px);
+}
+
+.dc-modal {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.dc-modal h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.8rem;
+  color: #1e3a8a;
+}
+
+.dc-modal p {
+  margin-bottom: 1.5rem;
+  color: #475569;
+  font-size: 1rem;
+}
+
+.dc-modal-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dc-btn-confirm {
+  background: linear-gradient(90deg, #ef4444, #b91c1c);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+  flex: 1;
+}
+
+.dc-btn-confirm:hover {
+  background: linear-gradient(90deg, #dc2626, #7f1d1d);
+  transform: scale(1.05);
+}
+
+.dc-btn-cancel {
+  background: #e2e8f0;
+  color: #1e293b;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  flex: 1;
+  transition: 0.2s;
+}
+
+.dc-btn-cancel:hover {
+  background: #cbd5e1;
+  transform: scale(1.03);
+}
+
+/* Popup entry animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+  .dc-sidebar { position: absolute; z-index: 10; height: 100%; }
+  .dc-content { padding: 1rem; }
+  .dc-navbar-left h1 { font-size: 1.2rem; }
+  .dc-menu-item { font-size: 1rem; padding: 10px 18px; }
+}
+.unsubscribe-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999; /* Increased from 1000 */
+  backdrop-filter: blur(3px);
+}
+
+.unsubscribe-modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.unsubscribe-modal-content h3 {
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.unsubscribe-modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.unsubscribe-modal-buttons button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.unsubscribe-modal-buttons .confirm {
+  background-color: #007bff;
+  color: white;
+}
+
+.unsubscribe-modal-buttons .cancel {
+  background-color: #ddd;
+}
